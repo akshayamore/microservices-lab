@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: micro-ingress
+  namespace: ms-demo
+  annotations:
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: ms.localtest.me
+      http:
+        paths:
+          - path: /catalog
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: catalog-svc
+                port:
+                  number: 8000
+          - path: /orders
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: orders-svc
+                port:
+                  number: 8000

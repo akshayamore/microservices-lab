@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog-svc
+  namespace: ms-demo
+spec:
+  selector:
+    app: catalog-svc
+  ports:
+    - port: 8000
+      targetPort: 8000
